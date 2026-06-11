@@ -1,0 +1,38 @@
+JAVA SCRIPT:
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let message = document.getElementById("message").value.trim();
+
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let phonePattern = /^[0-9]{10}$/;
+
+  if (name === "") {
+    alert("Name is required!");
+    event.preventDefault();
+    return;
+  }
+
+  if (!emailPattern.test(email)) {
+    alert("Enter a valid email address!");
+    event.preventDefault();
+    return;
+  }
+
+  if (!phonePattern.test(phone)) {
+    alert("Enter a valid 10-digit phone number!");
+    event.preventDefault();
+    return;
+  }
+
+  if (message === "") {
+    alert("Message cannot be empty!");
+    event.preventDefault();
+    return;
+  }
+
+  alert("Form submitted successfully!");
+  event.preventDefault(); // Prevent page refresh in CodePen
+});
